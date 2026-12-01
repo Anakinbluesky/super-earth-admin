@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SUPER EARTH ARMED FORCES | 인사행정시스템</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="loginView" class="login-shell">
+    <section class="login-card">
+      <div class="brand-mark">SE</div>
+      <p class="eyebrow">SUPER EARTH ARMED FORCES</p>
+      <h1>통합 인사행정시스템</h1>
+      <p class="muted">국군 인사·조직 정보 통합 관리</p>
+      <form id="loginForm">
+        <label>이메일<input id="email" type="email" autocomplete="username" required placeholder="관리자 또는 장병 이메일"></label>
+        <label>비밀번호<input id="password" type="password" autocomplete="current-password" required placeholder="비밀번호"></label>
+        <button class="primary full" type="submit">로그인</button>
+      </form>
+      <p id="loginMessage" class="message"></p>
+      <p class="tiny">계정은 시스템 관리자가 발급합니다.</p>
+    </section>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small">SE</div><div><b>SUPER EARTH</b><span>ARMED FORCES</span></div></div>
+      <div class="side-label">행정 메뉴</div>
+      <button class="nav-item active" data-page="dashboard">▦ <span>통합 대시보드</span></button>
+      <button class="nav-item" data-page="personnel">♙ <span>인원·인사 조회</span></button>
+      <button class="nav-item" data-page="units">⌂ <span>부대 편제</span></button>
+      <button class="nav-item" data-page="announcements">▤ <span>공지사항</span></button>
+      <div class="sidebar-bottom"><span class="status-dot"></span> 시스템 정상 운영</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">ARMED FORCES ADMINISTRATION</p><h2 id="pageTitle">통합 대시보드</h2></div>
+        <div class="user-area"><div class="user-badge">●</div><div><b id="userEmail">사용자</b><span id="userRole">장병</span></div><button id="logoutBtn" class="ghost">로그아웃</button></div>
+      </header>
+
+      <section id="dashboardPage" class="page">
+        <div class="welcome panel">
+          <div><p class="eyebrow light">COMMAND & PERSONNEL OVERVIEW</p><h1>국군 인사 현황</h1><p>총무력부 소속 인원과 조직 현황을 확인합니다.</p></div>
+          <div class="welcome-seal">SE<br><small>ARMED FORCES</small></div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>등록 장병</span><strong id="statPersonnel">-</strong><small>전체 인사 데이터</small></article>
+          <article class="stat-card"><span>운영 부대</span><strong id="statUnits">-</strong><small>등록된 부대 수</small></article>
+          <article class="stat-card"><span>공지사항</span><strong id="statAnnouncements">-</strong><small>게시된 공지</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="section-head"><div><p class="eyebrow">LATEST UPDATES</p><h3>최근 인사 현황</h3></div><button class="text-button" data-goto="personnel">전체 보기 →</button></div><div id="recentPersonnel" class="table-wrap"></div></section>
+          <section class="panel"><div class="section-head"><div><p class="eyebrow">NOTICE</p><h3>최근 공지사항</h3></div></div><div id="recentAnnouncements" class="notice-list"></div></section>
+        </div>
+      </section>
+
+      <section id="personnelPage" class="page hidden">
+        <div class="panel">
+          <div class="section-head wrap"><div><p class="eyebrow">PERSONNEL DIRECTORY</p><h3>인원·인사 조회</h3><p class="muted">등록된 장병의 계급, 소속, 보직을 조회합니다.</p></div><button id="addPersonnelBtn" class="primary admin-only">+ 인원 등록</button></div>
+          <div class="toolbar"><input id="personnelSearch" placeholder="이름, 계급, 소속 부대 검색"><span id="personnelCount" class="muted"></span></div>
+          <div id="personnelTable" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="unitsPage" class="page hidden">
+        <div class="panel"><div class="section-head"><div><p class="eyebrow">UNIT STRUCTURE</p><h3>부대 편제</h3></div><button id="addUnitBtn" class="primary admin-only">+ 부대 등록</button></div><div id="unitsGrid" class="unit-grid"></div></div>
+      </section>
+
+      <section id="announcementsPage" class="page hidden">
+        <div class="panel"><div class="section-head"><div><p class="eyebrow">OFFICIAL NOTICE</p><h3>공지사항</h3></div><button id="addAnnouncementBtn" class="primary admin-only">+ 공지 작성</button></div><div id="announcementList" class="notice-list"></div></div>
+      </section>
+      <footer>SUPER EARTH ARMED FORCES · INTERNAL PERSONNEL ADMINISTRATION</footer>
+    </main>
+  </div>
+
+  <dialog id="recordDialog">
+    <form id="recordForm" method="dialog">
+      <div class="dialog-head"><h3 id="dialogTitle">정보 등록</h3><button type="button" class="icon-button" id="closeDialog">×</button></div>
+      <div id="dialogFields"></div>
+      <div class="dialog-actions"><button type="button" class="ghost" id="cancelDialog">취소</button><button class="primary" type="submit">저장</button></div>
+      <p id="dialogMessage" class="message"></p>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
