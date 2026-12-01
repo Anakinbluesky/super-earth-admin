@@ -1,5 +1,5 @@
 // Supabase project settings: replace these two values after creating a free Supabase project.
-const SUPABASE_URL = "https://okgjnnzsgnxajlrzfmlm.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://okgjnnzsgnxajlrzfmlm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_UXIkcg6XmktgFIX3hlmOLA_1C8A-qqO";
 const configured = !SUPABASE_URL.startsWith("YOUR_") && !SUPABASE_ANON_KEY.startsWith("YOUR_");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
